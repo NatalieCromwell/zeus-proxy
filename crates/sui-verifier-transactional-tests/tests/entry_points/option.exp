@@ -1,4 +1,5 @@
 processed 1 task
 
-task 0 'publish'. lines 6-16:
-Error: Failed to verify the Move module, reason: "Invalid entry point parameter type. Expected primitive or object type. Got: Std::Option::Option<u64>".
+task 0 'publish'. lines 6-23:
+created: object(103)
+written: object(102)
