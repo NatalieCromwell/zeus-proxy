@@ -4368,7 +4368,7 @@ dependencies = [
 [[package]]
 name = "msim"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/mysten-sim.git?rev=bccf26947cc8a22cc69526f1720edde6e55a7d8c#bccf26947cc8a22cc69526f1720edde6e55a7d8c"
+source = "git+https://github.com/MystenLabs/mysten-sim.git?rev=979cac9493d71aa14310c16f10230a4ea6b819b1#979cac9493d71aa14310c16f10230a4ea6b819b1"
 dependencies = [
  "ahash",
  "async-task",
@@ -4385,6 +4385,7 @@ dependencies = [
  "rand 0.8.5",
  "real_tokio",
  "serde 1.0.144",
+ "socket2",
  "tokio-util 0.7.3",
  "toml",
  "tracing",
@@ -4394,7 +4395,7 @@ dependencies = [
 [[package]]
 name = "msim-macros"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/mysten-sim.git?rev=bccf26947cc8a22cc69526f1720edde6e55a7d8c#bccf26947cc8a22cc69526f1720edde6e55a7d8c"
+source = "git+https://github.com/MystenLabs/mysten-sim.git?rev=979cac9493d71aa14310c16f10230a4ea6b819b1#979cac9493d71aa14310c16f10230a4ea6b819b1"
 dependencies = [
  "darling 0.14.1",
  "proc-macro2 1.0.43",
@@ -6030,8 +6031,8 @@ dependencies = [
 
 [[package]]
 name = "real_tokio"
-version = "1.20.1"
-source = "git+https://github.com/mystenmark/tokio-madsim-fork.git?rev=8ca4c94029ac1b7c8342720820e6100e9f31a372#8ca4c94029ac1b7c8342720820e6100e9f31a372"
+version = "1.21.1"
+source = "git+https://github.com/mystenmark/tokio-madsim-fork.git?rev=53757350d27e3743ec4b024ac18c2d6a2717efe0#53757350d27e3743ec4b024ac18c2d6a2717efe0"
 dependencies = [
  "autocfg 1.1.0",
  "bytes",
@@ -6044,7 +6045,7 @@ dependencies = [
  "pin-project-lite",
  "signal-hook-registry",
  "socket2",
- "tokio-macros 1.8.0 (git+https://github.com/mystenmark/tokio-madsim-fork.git?rev=8ca4c94029ac1b7c8342720820e6100e9f31a372)",
+ "tokio-macros 1.8.0 (git+https://github.com/mystenmark/tokio-madsim-fork.git?rev=53757350d27e3743ec4b024ac18c2d6a2717efe0)",
  "winapi",
 ]
 
@@ -8469,7 +8470,7 @@ dependencies = [
 [[package]]
 name = "tokio-macros"
 version = "1.8.0"
-source = "git+https://github.com/mystenmark/tokio-madsim-fork.git?rev=8ca4c94029ac1b7c8342720820e6100e9f31a372#8ca4c94029ac1b7c8342720820e6100e9f31a372"
+source = "git+https://github.com/mystenmark/tokio-madsim-fork.git?rev=53757350d27e3743ec4b024ac18c2d6a2717efe0#53757350d27e3743ec4b024ac18c2d6a2717efe0"
 dependencies = [
  "proc-macro2 1.0.43",
  "quote 1.0.21",
@@ -8523,7 +8524,7 @@ dependencies = [
 [[package]]
 name = "tokio-util"
 version = "0.7.3"
-source = "git+https://github.com/mystenmark/tokio-madsim-fork.git?rev=8ca4c94029ac1b7c8342720820e6100e9f31a372#8ca4c94029ac1b7c8342720820e6100e9f31a372"
+source = "git+https://github.com/mystenmark/tokio-madsim-fork.git?rev=53757350d27e3743ec4b024ac18c2d6a2717efe0#53757350d27e3743ec4b024ac18c2d6a2717efe0"
 dependencies = [
  "bytes",
  "futures-core",
