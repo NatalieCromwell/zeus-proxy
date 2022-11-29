@@ -26,20 +26,20 @@
     "prepublishOnly": "pnpm build"
   },
   "peerDependencies": {
-    "react": "*",
-    "react-dom": "*",
     "@mysten/wallet-adapter-react": "workspace:*",
-    "@mysten/sui.js": "workspace:*"
+    "react": "*",
+    "react-dom": "*"
   },
   "devDependencies": {
     "@mysten/sui.js": "workspace:*",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "tsup": "^6.2.2",
-    "typescript": "^4.8.3",
-    "@mysten/wallet-adapter-react": "workspace:*"
+    "typescript": "^4.8.3"
   },
   "dependencies": {
+    "@emotion/react": "^11.10.5",
+    "@emotion/styled": "^11.10.5",
     "@mui/icons-material": "^5.8.4",
     "@mui/material": "^5.8.4"
   }
