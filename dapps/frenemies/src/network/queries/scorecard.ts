@@ -1,11 +1,10 @@
 // Copyright (c) Mysten Labs, Inc.
 // SPDX-License-Identifier: Apache-2.0
 
-import { Scorecard } from "../types";
-import { getRawObject, ObjectData } from "../rawObject";
-import provider from "../provider";
-import bcs from "../bcs";
+import { getRawObjectParsedUnsafe, ObjectData } from "../rawObject";
 import { useQuery } from "@tanstack/react-query";
+import { Scorecard } from "../types";
+import provider from "../provider";
 
 /**
  * Type signature for the Scorecard type.
@@ -19,10 +18,14 @@ const SCORECARD_TYPE = "frenemies::Scorecard";
  * We do not guarantee correct behavior if people registered more than once,
  * lookup is done with `Array.prototype.find` for the first occurrence.
  */
-export function useScorecard(account: string) {
+export function useScorecard(account: string | null) {
   return useQuery(
     ["scorecard", account],
-    async (): Promise<ObjectData<Scorecard> | null> => {
+    async () => {
+      if (!account) {
+        return null;
+      }
+
       const objects = await provider.getObjectsOwnedByAddress(account);
       const search = objects.find((v) => v.type.includes(SCORECARD_TYPE));
 
@@ -30,16 +33,7 @@ export function useScorecard(account: string) {
         return null;
       }
 
-      const objectData = await getRawObject(provider, search.objectId);
-      const {
-        reference,
-        data: { bcs_bytes },
-      } = objectData.details;
-
-      return {
-        reference,
-        data: bcs.de("frenemies::Scorecard", bcs_bytes, "base64"),
-      };
+      return getRawObjectParsedUnsafe<Scorecard>(provider, search.objectId, "frenemies::Scorecard");
     }
   );
 }
