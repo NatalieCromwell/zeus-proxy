@@ -5,7 +5,7 @@ concurrency:
 
 on:
   schedule:
-    - cron: "0 6 * * *" # UTC timing is every day at 10pm PST
+    - cron: "0 10 * * *" # UTC timing is every day at 2am PST
   workflow_dispatch:
     inputs:
       verbose:
@@ -76,7 +76,7 @@ jobs:
 
       - name: Run sync script
         run: |
-          tsh -i ${{ steps.auth.outputs.identity-file }} --ttl 720 ssh ubuntu@fullnode-compat-test-01 "cd ~/sui && echo "Running compatibility checker against binary built at commit hash ${{ steps.get-ci-tag.outputs.CI_COMMIT_HASH }}" && CARGO_TERM_COLOR=always ./scripts/fullnode-sync.sh -p /var/lib/sui/bin/sui-node -n testnet ${{ github.event.inputs.verbose == true && '-v' || '' }}"
+          tsh -i ${{ steps.auth.outputs.identity-file }} --ttl 720 ssh ubuntu@fullnode-compat-test-01 "cd ~/sui && echo "Running compatibility checker against binary built at commit hash ${{ steps.get-ci-tag.outputs.CI_COMMIT_HASH }}" && CARGO_TERM_COLOR=always ./scripts/compatibility/fullnode-sync.sh -p /var/lib/sui/bin/sui-node -n testnet ${{ github.event.inputs.verbose == true && '-v' || '' }}"
 
   notify:
     name: Notify
@@ -110,7 +110,7 @@ jobs:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
           SUI_SHA: ${{ env.sui_sha }}
           GH_JOB_LINK: ${{ env.gh_job_link }}
-        with:
+        with: # TODO fix commit hash below, as we are reunning on last commit that passed CI
           channel-id: "compatibility-test-nightly"
           payload: |
             {
