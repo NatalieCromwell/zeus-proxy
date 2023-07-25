@@ -8,7 +8,6 @@ import type {
 	SuiEventFilter,
 	SuiTransactionBlockResponseQuery,
 	Order,
-	CoinMetadata,
 	CheckpointDigest,
 	SuiObjectDataOptions,
 	SuiTransactionBlockResponseOptions,
@@ -28,7 +27,6 @@ import {
 	SuiTransactionBlockResponse,
 	PaginatedEvents,
 	DevInspectResults,
-	CoinMetadataStruct,
 	PaginatedCoins,
 	SuiObjectResponse,
 	DelegatedStake,
@@ -66,6 +64,8 @@ import {
 	normalizeSuiAddress,
 	normalizeSuiObjectId,
 } from '../utils/sui-types.js';
+import type { CoinMetadata } from '../framework/framework.js';
+import { CoinMetadataStruct } from '../framework/framework.js';
 
 export interface PaginationArguments<Cursor> {
 	/** Optional paging cursor */
