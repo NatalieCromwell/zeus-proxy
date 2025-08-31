@@ -20,6 +20,7 @@ use crate::{
 
 use super::{
     balance::{self, Balance},
+    coin_metadata::CoinMetadata,
     dynamic_field::{DynamicField, DynamicFieldName},
     move_type::MoveType,
     move_value::MoveValue,
@@ -88,6 +89,7 @@ pub(crate) struct MoveObject {
     )
 )]
 pub(crate) enum IMoveObject {
+    CoinMetadata(CoinMetadata),
     DynamicField(DynamicField),
     MoveObject(MoveObject),
 }
@@ -108,6 +110,14 @@ impl MoveObject {
     /// 32-byte hash that identifies the object's contents, encoded in Base58.
     pub(crate) async fn digest(&self, ctx: &Context<'_>) -> Result<String, RpcError> {
         self.super_.digest(ctx).await
+    }
+
+    /// Attempts to convert the object into a CoinMetadata.
+    pub(crate) async fn as_coin_metadata(
+        &self,
+        ctx: &Context<'_>,
+    ) -> Result<Option<CoinMetadata>, RpcError<object::Error>> {
+        CoinMetadata::from_move_object(self, ctx).await
     }
 
     /// Attempts to convert the object into a DynamicField.
